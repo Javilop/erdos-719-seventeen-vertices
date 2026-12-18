@@ -1,0 +1,507 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Packing tetrahedra on seventeen vertices},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-seventeen-vertices}{\texttt{github.com/Javilop/erdos-719-seventeen-vertices}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Rank three on seventeen vertices}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Packing tetrahedra on seventeen vertices\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+\heading{Abstract}
+We prove the rank-three case of the Erdős–Sauer decomposition
+problem on seventeen vertices. We also prove that any $515$
+triples on these vertices contain at least $37$ edge-disjoint
+tetrahedra. The first step samples a Steiner system on a subset
+of the vertices. A block with exactly one vertex outside this
+subset can lose only one of its faces to the sample. We use this
+saving in a weighted packing lemma, then count the extensions of
+a triple by up to three further points. Seven integer certificates
+combine the counts.
+
+\sect{1}{Statements}
+Let $\HH$ be a family of $h$ distinct triples on seventeen points.
+A tetrahedron is a four-set all of whose triples belong to $\HH$.
+Write $\FF$ for the family of tetrahedra, $m$ for the maximum
+number that can be chosen with no shared triple, and $T_n$ for
+the maximum size of a tetrahedron-free triple family on $n$ points.
+
+\heading{Theorem 1}
+For every such family, $h-3m\le T_{17}$.
+
+A packing of size $m$ and the $h-4m$ remaining triples give
+a partition into $h-3m$ complete three-graphs. Together
+with~\cite[Theorem 1]{sixteen}, this proves the bound in
+Erdős Problem 719~\cite{er} through seventeen vertices in rank three.
+
+\heading{Theorem 2}
+For every such family, $15m\ge 7h-3060$.
+In particular, $h\ge515$ gives $m\ge37$.
+
+The proof of Theorem 2 uses one certificate and is independent
+of previous vertex ranges. Theorem 1 uses six certificates and
+the two earlier theorems specified in Section 3.
+
+\heading{What changes at seventeen}
+A Steiner quadruple system on sixteen points puts every triple
+in exactly one block. On seventeen points this is impossible.
+The fifteen triples through a fixed pair would have to be
+partitioned into pairs of triples. We omit a random point,
+track which faces remain available and obtain a weight for
+each tetrahedron. To estimate the total, we record how many
+of the three pairs in a triple are blocked by each outside
+point. The third moments of these counts enter through six-sets.
+
+\heading{Materials}
+The article, certificates and integer checker are at
+\begin{center}\repo.\end{center}
+
+\newpage
+\sect{2}{Sampling on fewer points}
+We give the sampling bound for general block size.
+Write $(u)_r=u(u-1)\cdots(u-r+1)$ and $x_+=\max(x,0)$.
+Let $n\ge q\ge 2k+2$ and $k\ge1$. Suppose a Steiner system
+$S(k,k+1,q)$ exists. Its blocks are $(k+1)$-sets on $q$ points,
+and every $k$-set lies in exactly one block.
+
+\heading{Lemma}
+Let $\BB$ be any family of $(k+1)$-sets on $n$ points. A face
+is a $k$-subset of a member. For $B\in\BB$ list the numbers of
+members through its faces in nonincreasing order $c_0,\ldots,c_k$.
+Put
+\[
+ Q_n(B)=\frac{\prod_{i=0}^k(n-k-c_i-i)_+}{(n-k-1)_{k+1}},
+ \qquad D(B)=\sum_{i=0}^k(c_i-1),
+\]
+\[
+ w_{n,q}(B)=
+ \left[1+(q-k-1)(1-Q_n(B))+
+             \frac{n-q}{n-k-1}D(B)\right]^{-1}.
+\]
+One can choose at least $\sum_{B\in\BB}w_{n,q}(B)$ members
+with no shared face.
+
+\heading{Proof}
+Take a uniform $q$-subset of the $n$ points, label it uniformly
+with the points of the Steiner system, and take as $P$ all
+members of $\BB$ that are blocks of this copy. Call $B$ a
+survivor if it shares no face with any member of $P$.
+Each $B$ belongs to $P$ with probability
+\[
+ p=\frac{(q)_{k+1}}{(n)_{k+1}}\cdot\frac1{q-k}
+  =\frac{(q)_k}{(n)_{k+1}},
+\]
+as the first $k$ labels determine the required last label.
+
+Suppose all points of $B$ are labelled and $B$ was not selected.
+This has probability $(q-k-1)p$. Each face has a completing
+label outside $B$. Two such labels cannot coincide, as that
+would give two distinct blocks sharing $k$ points. Conditional
+on the labels of $B$, the points with these completing labels
+therefore form a uniform ordered sample without replacement
+from the $n-k-1$ outside points.
+
+For face $i$, exactly $c_i-1$ outside points give members of
+$\BB$. Reveal the completing points in the indicated face order.
+At step $i$ there are at least $(n-k-c_i-i)_+$ good choices.
+Thus $B$ survives with conditional probability at least $Q_n(B)$.
+
+Suppose instead that the point opposite face $i$ is the only
+unlabelled point of $B$. This has probability $(n-q)p$ for
+each $i$. Only that face can be lost. Conditional on the event,
+its completing point is uniform among the $n-k-1$ outside points,
+giving loss probability $(c_i-1)/(n-k-1)$. If two or more points of
+$B$ are unlabelled, $B$ survives automatically.
+
+The probability that $B$ fails to survive is at most
+$p/w_{n,q}(B)$, including the probability $p$ of selection.
+Hence for the survivor family $R$,
+\[
+ \mathbb E\left[|P|+\sum_{B\in R}w_{n,q}(B)\right]
+       \ \ge\ \sum_{B\in\BB}w_{n,q}(B).
+\]
+When $P$ is empty, the random variable equals the right-hand side. When $\BB$ is nonempty, some outcome with
+$P\ne\varnothing$ therefore attains at least the displayed bound.
+Induct on $|\BB|$ in $R$. Face degrees can only decrease, so
+the weights in $R$ are at least their initial values. Add $P$ to the packing in $R$. The empty case starts
+the induction.\nobreak\hfill$\square$
+
+\heading{Application}
+Use $k=3$ and $q=16$. The zero-sum four-sets of $\mathbb F_2^4$
+form the required system, since three distinct labels determine
+a fourth distinct label by addition. A point is active if it
+belongs to a tetrahedron. When all seventeen are active use
+$w=w_{17,16}$. With an inactive point one may discard it from
+the ground set of $\FF$ and use $w=w_{16,16}$, the weight
+of~\cite[Section 2]{sixteen}. Thus in either case
+\[
+                         m\ge\sum_{B\in\FF}w(B).
+\]
+For Theorem 2 we use $w_{17,16}$ irrespective of activity.
+
+\sect{3}{Degree bounds for Theorem 1}
+Assume Theorem 1 fails and choose a counterexample with as
+few triples as possible. Let $a$ be its number of active points.
+Call missing triples holes. Write $d=680-h$ for their number
+and $d_v$ for the number through $v$. We prove
+\begin{equation}
+ d+3m\le274,\qquad
+ d_v\le\begin{cases}
+ 31&v\text{ active},\\
+ 53&v\text{ inactive},
+ \end{cases}
+ \qquad 12\le a\le17.                                    \tag{1}
+\end{equation}
+In addition, no present triple has tetrahedron degree one.
+
+\heading{The increment}
+Turán's cyclic construction on three classes of sizes $6,6,5$
+gives $T_{17}\ge405$. Take the triples meeting all classes
+and those with two points in one class and one in its cyclic
+successor. This gives $180+90+75+60=405$ triples. Three points
+in a class give a missing triple. A split $2+2$ would require
+both orientations, and $2+1+1$ both destinations for the
+doubled class. Thus $h-3m\ge406$.
+
+We also have $T_{17}-T_{16}\ge66$. This follows immediately
+when $T_{16}\le339$. Otherwise a maximum tetrahedron-free family
+on sixteen points has a vertex $u$ of degree at least
+$\lceil3\cdot340/16\rceil=64$. Clone it to $u'$, copying
+each triple through $u$ with $u'$ in its place. At degree at
+least $65$ also add one triple containing both clones. At degree
+$64$ choose $x,y$ with $uxy$ missing and add $uu'x,uu'y$.
+A tetrahedron using only the new clone would give an old one,
+and a tetrahedron using both would need two tips forming a pair
+in the link of $u$.
+
+\heading{Degree one}
+If a triple is in exactly one tetrahedron, delete the other
+three faces of that tetrahedron. Every remaining packing can
+be extended by it in the original family. This would give a
+smaller counterexample, proving the degree-one exclusion.
+
+\newpage
+\heading{Packing through a vertex}
+Following~\cite{dav}, let $L_v$ consist of the triples $f$
+for which $f\cup\{v\}$ is a tetrahedron. Take a maximum packing
+$P$ of these triples with no repeated pair and put $p_v=|P|$.
+After deleting $v$ and the triples of $P$, any packing extends
+by the $p_v$ tetrahedra over $P$. Hence~\cite[Theorem 1]{sixteen}
+gives
+\[
+ h-(120-d_v)-p_v \le T_{16}+3(m-p_v).
+\]
+Using $h\ge T_{17}+3m+1$ and the increment, this yields
+\[
+                        d_v\le53-2p_v.
+\]
+
+For an active $v$, suppose some maximum $P$ allows a cover of
+$L_v\mathbin{\backslash}P$ by at most $2p_v$ pairs, each remaining
+triple containing a chosen pair. Keep $v$ and delete the triples
+in $P$ and those formed by adjoining $v$ to these pairs. This
+removes between one and $3p_v$ triples. Every remaining
+tetrahedron avoids $v$ and has no face in $P$, so the packing
+number is again at most $m-p_v$. Minimality would give
+\[
+                     h-3p_v\le T_{17}+3(m-p_v),
+\]
+a contradiction. The deletion theorem~\cite[Theorem 1]{ten}
+supplies exactly such a choice of $P$ whenever $p_v\le10$.
+Consequently $p_v\ge11$ at active points. This proves both
+degree caps in (1).
+
+Since $h>T_{17}$, take a nonempty $L_v$. If $a\le11$, its
+vertices lie among at most ten points. Split them into two
+classes of at most five each. The at most twenty pairs inside
+the classes cover $L_v$, contradicting the preceding paragraph.
+This proves (1).
+
+\sect{4}{Incidence counts}
+For Theorem 1 mark the $b=17-a$ inactive vertices with colour one,
+leaving the others colour zero. For Theorem 2 take $a=17$, no
+marks, and allow all degrees, including $d_v$ up to $120$.
+In both settings no tetrahedron contains a marked point.
+
+We bound $\lambda d+3\sum_{B\in\FF} w(B)$ from below. Use
+$\lambda=1$ for Theorem 1 and $\lambda=7/5$ for Theorem 2.
+The scale is $L=910\,000\,000$. Start a five-set with score
+$L\lambda/91$ per hole in it, since each hole is in
+$\binom{14}2=91$ five-sets. Start a tetrahedron $B$ with
+$\lfloor3Lw(B)\rfloor$. All other initial scores are zero.
+
+Each rule below adds its entries multiplied by an integer
+coefficient. The names in typewriter font are keys in the
+certificates. Each choice of indices has its own coefficient,
+taken as zero when omitted. Each rule has total zero except
+the two inequalities in Section 5. We give the rules explicitly,
+including the counts adapted from~\cite[Section 4]{sixteen}.
+
+\heading{Four-sets and extensions}
+For \texttt{cons}$(r,l)$ take a four-set with $r$ marked points and
+$l$ holes. Add $b-r$ in each extension to a five-set by an unmarked
+point and $-(a-4+r)$ in each extension by a marked point.
+There are respectively $a-4+r$ and $b-r$ extensions.
+
+\heading{At a point}
+At $v$ of colour $c$ let $D_i$ count incident holes with $i$
+marked points besides $v$, for $0\le i\le2$. Thus
+$d_v=D_0+D_1+D_2$. Rule \texttt{degree}$(c,i)$ adds one in
+each five-set for each such incidence in it and subtracts
+$91D_i$ at the point.
+
+Rule \texttt{stars}$(c,i,j)$, $i\le j$, considers an unordered
+pair of distinct holes of types $i,j$ through $v$. Add one in
+each five-set containing them if they share two points, and
+thirteen if they share just $v$. Either way the total per pair
+at this centre is thirteen. At $v$ subtract $13D_iD_j$ if
+$i<j$, and $13\binom{D_i}2$ if $i=j$.
+
+\heading{At a pair}
+Take a pair $p$ with $r$ marked points. There are $u=a-2+r$
+unmarked and $v=b-r$ marked points outside it. Let $x,y$
+count its completions to holes in these two groups respectively,
+and put $t_p=x+y$. For \texttt{pair}$(r,l,i,j)$ add one
+in each extension by three points, $l$ marked, giving exactly
+$i$ unmarked and $j$ marked completions to holes. At $p$ subtract
+\[
+           \db xi\db{u-x}{3-l-i}\db yj\db{v-y}{l-j}.
+\]
+This counts precisely the indicated extensions.
+
+For each $t$, rule \texttt{pairG}$(t)$ adds one at each
+present triple for each of its pairs with $t_p=t$, and subtracts
+$15-t$ at each such pair. Rule \texttt{pairX}$(t)$ does the same
+for holes, subtracting $t$ at each such pair.
+
+\heading{Two views of a triple}
+For every triple $f$ let $J=1$ if $f$ is a hole and $J=0$
+otherwise. In its first record, keep the three pair values
+$t_p$ for $p\subset f$ and write $s_f$ for their sum. Keep
+also $c_f$, the tetrahedron degree for present $f$, setting
+$c_f=-1$ by convention for holes.
+
+For the second record consider the fourteen outside points.
+At a point $u$ count how many of the three triples formed by $u$
+and a pair of $f$ are holes. Let $m_i$ be the number of points
+giving count $i$, for $0\le i\le3$. Then
+\[
+ \sum_{i=0}^3m_i=14,\qquad
+ \sum_{i=0}^3i m_i=s_f-3J,\qquad
+ c_f=m_0\quad\text{if }J=0.
+\]
+Each hole other than $f$ through a pair of $f$ uses exactly
+one outside point. If $f$ is a hole it contributes
+once at each of its three pairs.
+
+Rule \texttt{star3}$(J,c_f,s_f-3J)$ adds one at the first
+record, subtracting one at the second, with the indices taken
+from each record as above.
+
+\heading{Several outside points}
+Choose $l=2$ or $3$ points outside $f$ and sort their counts
+into a list $I$. If $r_i$ is the multiplicity of $i$ in $I$,
+the number of ways to do this for a specified $I$ is
+\[
+                            \prod_{i=0}^3\db{m_i}{r_i}.
+\]
+Add one at the resulting $(3+l)$-set for every choice of $f$
+in it giving the specified $J,I$. Subtract the displayed
+product at the second record of $f$. This is
+\texttt{extend}$(J,I)$ for $l=2$ and \texttt{n3}$(J,I)$
+for $l=3$. The certificates with $a<17$ use just $l=2$.
+
+\heading{Faces and blocks}
+Rule \texttt{C}$(c)$ adds one to each tetrahedron for each of its
+faces of degree $c$, and subtracts $c$ at the first record of each
+present triple of that degree.
+
+\sect{5}{Two inequalities}
+The coefficients of both rules in this section must be nonnegative.
+
+\heading{A sum around a pair}
+For $p=\{u,v\}$ of value $t$ we have
+\[
+                     \sum_{f\supset p}s_f=13t+2d_u+2d_v.
+\]
+There are fifteen contributions of $t$. The other pairs through
+$u$ contribute $2d_u-t$, and similarly for $v$. If $p$ has $r$
+marked points, (1) bounds the right-hand side by $13t+124+44r$.
+
+Thus \texttt{cap}$(t)$ adds $s_f$ at the first record of each
+triple $f$ for every constituent pair of value $t$, and subtracts
+$13t+124+44r$ at each such pair. The total is nonpositive.
+The certificate for Theorem 2 gives this rule coefficient zero.
+
+\heading{Two faces of a block}
+For $0\le j<14-c$, rule \texttt{spread}$(c,j)$ adds one at
+each tetrahedron for every ordered pair of faces $(f,g)$ with
+$c_f=c$ and $c_g\ge14-j$. These faces are distinct. At the
+first record of each present triple $f$ of degree $c$ subtract
+\[
+                c\,|\{p\subset f: |p|=2,\ t_p\le j\}|.
+\]
+To see the sign, the common pair $p=f\cap g$ is in at least
+$1+c_g$ present triples, obtained from the third point of $g$
+and the $c_g$ points completing $g$ to tetrahedra. Thus
+$t_p\le14-c_g\le j$. For fixed $f$ in one tetrahedron the other
+faces give distinct pairs in $f$. The subtraction covers every
+addition over the $c$ tetrahedra containing $f$.
+
+\sect{6}{Finite ranges}
+Compute the minimum final score on each type of object separately.
+
+\heading{Five and six points}
+For $G_j$ mark the first $j$ points of a five-set and try all
+$2^{10}$ patterns of holes. Discard a pattern if it contains
+a tetrahedron through a marked point. For $a=17$ also take
+the minimum $U$ on six points with all patterns of holes.
+The checker groups the first five points under relabelling.
+It generates every permutation image of a representative and
+checks that the $34$ classes cover all $1\,024$ patterns.
+For each representative it tries every choice of the ten triples
+containing point six, giving $34\cdot1\,024=34\,816$ tests.
+Relabelling the first five points preserves the six-point score.
+
+\heading{Points and pairs}
+At a point of colour $c$ take $u=a-1+c$, $v=b-c$. For $V_c$
+try all $D_i$ with $0\le D_0\le\binom u2$, $0\le D_1\le uv$,
+$0\le D_2\le\binom v2$ and sum at most the allowed degree in
+holes. For the minimum $P_r$ at a pair with $r$ marked points,
+try all $0\le x\le a-2+r$, $0\le y\le b-r$.
+
+\newpage
+\heading{Triples and tetrahedra}
+For Theorem 1 let $A=\{0,2,3,\ldots,a-3\}$, since a
+completion lies among active points and degree one was excluded.
+For Theorem 2 let $A=\{0,1,\ldots,14\}$.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item For $T$, the first triple record, try the three pair values
+in $[1,15]$ for a hole. For a present triple try them in $[0,14]$
+with $c_f\in A$ and
+\[
+             14-s_f\le c_f\le14-\max_{p\subset f,\ |p|=2}t_p.
+\]
+The blocked vertices are the union of three sets of sizes $t_p$.
+\item For $Y$, the second record, try each $J$ and every
+nonnegative integer quadruple summing to fourteen, requiring
+$m_0\in A$ when $J=0$.
+\item For $B_*$, the minimum on tetrahedra, try all four face
+degrees in $A$ that are positive. Pair values in a triple and
+degrees in a block may each be sorted by symmetry.
+\end{itemize}
+
+Since the equalities cancel and the two inequalities contribute
+nonpositively, the sum of all scores is at most
+$L(\lambda d+3m)$. A lower bound for that sum is
+\[
+\begin{aligned}
+ M={}&\sum_j\db a{5-j}\db bjG_j
+       +\sum_c\db a{1-c}\db bcV_c
+       +\sum_r\db a{2-r}\db brP_r\\
+ &+680(T+Y)+2\,380\min(0,B_*)+12\,376 U ,
+\end{aligned}
+\]
+where the sums range over possible colour counts and $U=0$
+for $a<17$. Indeed there are $680$ triples, at most $2\,380$
+tetrahedra and $12\,376$ six-sets. Using two independent minima
+for a triple gives a valid lower bound even when different triples
+attain them.
+
+\sect{7}{Certificate values}
+The seven computations of $M$ give
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Certificate & $\lambda$ & $M$\\
+\midrule
+$a=12$ & 1 & $266\,695\,664\,653$\\
+$a=13$ & 1 & $261\,338\,401\,064$\\
+$a=14$ & 1 & $257\,701\,437\,025$\\
+$a=15$ & 1 & $253\,120\,622\,605$\\
+$a=16$ & 1 & $250\,833\,993\,378$\\
+$a=17$ & 1 & $249\,684\,027\,240$\\
+All degrees allowed & $7/5$ & $309\,371\,770\,072$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first six rows each exceed $274L=249\,340\,000\,000$.
+This contradicts (1) and proves Theorem 1. In the last row
+$M>(1699/5)L=309\,218\,000\,000$, giving $15m+7d>1699$.
+The left-hand side is an integer and $d=680-h$. We obtain
+$15m\ge7h-3060$, proving Theorem 2. \hfill$\square$
+
+\newpage
+\heading{Verification}
+From the repository root run
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -B ci/check.py}\\
+\texttt{python3 -B ci/identities.py}\\
+\texttt{python3 -B ci/negative.py}
+\end{tabular}
+\end{center}
+The files \texttt{data/a12.json} through \texttt{data/a17.json}
+and \texttt{data/dense.json} store integer coefficients under
+\texttt{weights}. The rule name and indices appear in order,
+as in \texttt{n3:1:0:0:2} for a hole with outside counts $0,0,2$.
+
+We found the coefficients by linear programming and rounded them
+to integers. The first command verifies their signs where
+required and recomputes every minimum, total and strict
+inequality with integer arithmetic in the Python standard
+library. The other commands test the constructions and counts
+on examples and check rejection of corrupted certificates.
+
+\heading{Scope of computation}
+The written proof uses exact integer arithmetic for the seven
+new certificates. The earlier theorems used in Section 3 are invoked
+with their own computational dependencies. The statement of
+Theorem 2 and its certificate use neither of those results.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+in research, proof development, coding, testing and writing.
+
+\bigskip
+\begingroup\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{4pt}
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{sixteen} J. Lopez. \href{https://github.com/Javilop/erdos-719-sixteen-vertices/blob/f33d5afc34c67b515308e599f58d2d7edab4a24c/paper.pdf}{Packing tetrahedra on sixteen vertices}, 18 December 2026.
+\bibitem{ten} J. Lopez. \href{https://github.com/Javilop/erdos-719-twenty-one/blob/dcefb839b33b163effcc9dcff3b4b9c95b03f050/paper.pdf}{Ten triples after deletion and twenty-one four-sets}, 18 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
