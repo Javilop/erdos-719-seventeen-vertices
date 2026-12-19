@@ -23,6 +23,12 @@ python3 -B -O ci/negative.py
 - The [negative controls](ci/negative.py) check all seven certificates unchanged and reject 59 deliberately corrupted inputs.
 - The [workflow](.github/workflows/verify.yml) checks the file digests, runs the three programs and archives their output. These are arithmetic checks supporting the written proof.
 
+## Cross-check on six points
+
+Run `python3 -B ci/full.py` with a C++20 compiler to repeat the independent check of the six-point minima for the 17-active and dense certificates. The [driver](ci/full.py) reads the published integer coefficients, bounds the absolute sums for signed 64-bit arithmetic and compiles the [enumerator](ci/six_full.cpp). It also checks that the program rejects a truncated input table.
+
+The enumerator visits all 1,048,576 labelled six-point hypergraphs directly. Each bit marks a missing triple in lexicographic order, starting at the least significant bit. The output gives each minimum and a mask attaining it. This checks the six-point part of the certificate. The Python checker above verifies the full incidence calculation.
+
 ## Scope and dependencies
 
 Section 2 gives a weighted packing lemma for any block size with a suitable Steiner system. In the application, when a sampled system on sixteen points omits a point of a tetrahedron, only the opposite face can be lost. Sections 4 and 5 estimate the resulting sum by counting the number of pairs of a triple blocked at each outside point. Choosing three of the fourteen outside points leads to the six-point terms.
