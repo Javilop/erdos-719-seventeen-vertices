@@ -8,6 +8,10 @@ $$h-3m\le\mathrm{ex}_3(17,K_4^{(3)}),\qquad 15m\ge 7h-3060.$$
 
 The first inequality proves the seventeen-point case in rank three of [Erdős Problem 719](https://www.erdosproblems.com/719). This is a partial result on the general problem. The second gives **at least 37 edge-disjoint tetrahedra in any family of 515 triples** on these points.
 
+## Checking the incidence counts
+
+A [review guide](REVIEW-rbnhxz.md) derives the extension counts and separates the case of at least 515 triples or 37 packed tetrahedra. This case follows from the article's dense estimate alone. The [six-point enumeration](ci/six_full.cpp) and its [driver](ci/full.py) are available from revision `66a683b`.
+
 ## How to verify
 
 Use Python 3.10 or later from the repository root. The programs use only the standard library.
