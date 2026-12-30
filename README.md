@@ -2,6 +2,8 @@
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Certificates](data) · [Integer checker](ci/check.py) · [Verification workflow](https://github.com/Javilop/erdos-719-seventeen-vertices/actions/workflows/verify.yml)
 
+**30 December 2026.** The end of Section 3 (p. 4) now spells out why a cover by twenty pairs contradicts the preceding bound at an active point. The statements and finite certificates are unchanged.
+
 Let $h$ count the distinct triples in a family on seventeen points. A tetrahedron consists of all four triples on four points. Let $m$ be the maximum number of tetrahedra that can be chosen without repeating a triple. We prove
 
 $$h-3m\le\mathrm{ex}_3(17,K_4^{(3)}),\qquad 15m\ge 7h-3060.$$
